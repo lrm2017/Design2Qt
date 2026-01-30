@@ -1,0 +1,100 @@
+{
+  "name": "design-to-qt",
+  "version": "2.2.0",
+  "description": "将Vue/CSS设计图转换为Qt QWidget界面，支持AI动态分析、预览截图和验证",
+  "author": "iFlow",
+  "type": "transform",
+  "supports": ["vue", "css", "html"],
+
+  "files": {
+    "rules": "RULES.md",
+    "prompt_template": "PROMPT_TEMPLATE.md",
+    "implementation": "IMPLEMENTATION.md",
+    "readme": "README.md"
+  },
+
+  "tools": {
+    "css_parser": "lib/css_parser.py",
+    "vue_parser": "lib/vue_parser.py",
+    "qt_generator": "lib/qt_ui_generator.py",
+    "transformer": "lib/transform.py",
+    "preview": "lib/preview_ui.py",
+    "verify": "lib/verify.py"
+  },
+
+  "parameters": {
+    "input": {
+      "type": "string",
+      "description": "输入的Vue组件路径或设计文件目录",
+      "required": true
+    },
+    "output": {
+      "type": "string",
+      "description": "输出的.ui文件路径",
+      "required": false,
+      "default": "output.ui"
+    },
+    "screenWidth": {
+      "type": "integer",
+      "description": "目标屏幕宽度",
+      "required": false,
+      "default": 1024
+    },
+    "screenHeight": {
+      "type": "integer",
+      "description": "目标屏幕高度",
+      "required": false,
+      "default": 600
+    },
+    "mode": {
+      "type": "string",
+      "description": "转换模式：auto（自动脚本转换）, guided（AI引导转换）, manual（手动调整）",
+      "required": false,
+      "default": "guided",
+      "enum": ["auto", "guided", "manual"]
+    }
+  },
+
+  "ai_instructions": {
+    "analysis_first": "在生成代码前，必须先分析设计文件的布局结构",
+    "position_matters": "根据元素的相对位置关系（左右/上下）决定布局方向",
+    "no_missing_elements": "确保设计中的所有可见元素都被转换，特别是侧边栏和工具栏",
+    "verify_layout": "生成后检查：并排元素是否在同一水平布局中",
+    "use_rules": "参考RULES.md中的规则进行转换和调整"
+  },
+
+  "workflow": [
+    {
+      "step": 1,
+      "name": "读取设计文件",
+      "action": "读取Vue文件和CSS文件，提取HTML结构和样式信息"
+    },
+    {
+      "step": 2,
+      "name": "分析布局结构",
+      "action": "根据RULES.md分析元素的层级关系和位置关系"
+    },
+    {
+      "step": 3,
+      "name": "确定布局策略",
+      "action": "为每个容器确定使用QHBoxLayout、QVBoxLayout还是QGridLayout"
+    },
+    {
+      "step": 4,
+      "name": "生成Qt UI",
+      "action": "生成.ui文件，可使用lib/transform.py辅助或AI直接生成"
+    },
+    {
+      "step": 5,
+      "name": "验证和调整",
+      "action": "检查生成的UI是否符合原设计，根据PROMPT_TEMPLATE.md调整"
+    },
+    {
+      "step": 6,
+      "name": "预览和截图",
+      "action": "使用lib/preview_ui.py预览UI并截图，分析按钮、颜色、布局是否匹配"
+    }
+  ],
+
+  "entry": "lib/transform.py"
+}

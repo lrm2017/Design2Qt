@@ -1,0 +1,5 @@
+# Design2Qt Requirements
+# Most dependencies are Python standard library
+
+# Optional: For UI preview functionality (preview_ui.py)
+# PyQt5>=5.15.0
